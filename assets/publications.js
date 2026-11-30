@@ -1,7 +1,7 @@
 /* Publication list. One entry per line. Fields: t type (journal, book, chapter, invited, conference, patent, talk, outreach),
    y year, ti title, a authors, v venue, d DOI (optional), u URL (optional), aw:1 Best Paper Award (optional). */
 window.PUBS = [
-{"t": "talk", "y": 2027, "ti": "Invited talk, NEUROCOM Workshop (forthcoming)", "a": "I. O'Connor", "v": "HiPEAC 2027 Conference, Glasgow, United Kingdom, January 2027"},
+{"t": "talk", "y": 2027, "ti": "Ferroelectric In-Memory Computing for Edge AI: A Cross-Layer Perspective", "a": "I. O'Connor", "v": "Invited talk and panel discussion, NEUROCOM Workshop, HiPEAC 2027 Conference, Glasgow, United Kingdom, 18 January 2027 (forthcoming)"},
 {"t": "outreach", "y": 2026, "ti": "The Co-Optimized Silicon Stack", "a": "I. O'Connor", "v": "Ongoing weekly series on the future of chip technology, LinkedIn, since August 2026 (14 articles to date)", "u": "https://ioconnor930.github.io/writing.html"},
 {"t": "journal", "y": 2026, "ti": "Efficient In-Hardware Matrix–Vector Multiplication and Addition Exploiting Bilinearity of Schottky Barrier Transistors Processed on Industrial FDSOI", "a": "J.P. Martinez, N. Bhattacharjee, Y. He, G. Galderisi, B. Sapui, S. Mannaa, I. O'Connor, V. Sessi, P. Javorka, T. Mikolajick, J. Trommer", "v": "Advanced Electronic Materials, p. e00864, April 2026", "d": "10.1002/aelm.202500864"},
 {"t": "journal", "y": 2026, "ti": "FeMFET-based high-performance, ultra-low power memory cells for reliable state retention of dataflow networks", "a": "A. Karim, B. Darne, P.A. Matrangolo, J. Falk, I. O’Connor, C. Marchand, A. Bosio, J. Teich", "v": "Microprocessors and Microsystems, 105303, June 2026", "d": "10.1016/j.micpro.2026.105303"},
