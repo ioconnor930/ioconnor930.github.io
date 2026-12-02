@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=202612011900">
+<link rel="stylesheet" href="assets/games.css?v=202612021200">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +39,7 @@
 
 <header class="hero-band pagehead-band"><svg class="hero-guide g-stack" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(1200,58)"><rect class="lay" x="0" y="0" width="350" height="28" rx="4"/><text class="lbl" x="14" y="18">SYSTEM</text><rect class="lay" x="0" y="40" width="350" height="28" rx="4"/><text class="lbl" x="14" y="58">ARCHITECTURE</text><rect class="lay" x="0" y="80" width="350" height="28" rx="4"/><text class="lbl" x="14" y="98">CIRCUIT</text><rect class="lay" x="0" y="120" width="350" height="28" rx="4"/><text class="lbl" x="14" y="138">DEVICE</text><g class="ln thin"><path d="M175 162V-14"/><path d="M238 162V-14"/><path d="M294 162V-14"/><path d="M332 162V-14"/></g><path class="via d0" d="M175 162V-14"/><path class="via d1 down" d="M238 162V-14"/><path class="via d2" d="M294 162V-14"/><path class="via d3 down" d="M332 162V-14"/></g></svg><div class="pagehead">
   <h1>Research</h1>
-  <p>Moore’s law is slowing, and the search is on for devices and architectures that can replace or complement the CMOS transistor at the heart of data processing. My work, as joint head of the Electronics group at INL, explores what advanced, emerging and alternative devices can contribute, and develops the design methods needed to evaluate them at system level.</p>
+  <p>Moore’s law is slowing, and the search is on for devices and architectures that can replace or complement the CMOS transistor at the heart of data processing. My work, as joint head of the Electronics group at INL, explores what advanced, emerging and alternative devices can contribute, and develops the design methods needed to evaluate them at system level. Each theme below ends with a small game that lets you try one of its trade-offs.</p>
 </div></header>
 
 <article class="theme" id="edge"><div>
@@ -56,6 +57,26 @@
     <h3 class="sub">Selected publications</h3>
     <ul class="selpubs"><li><div class="ti">Van der Waals Inverted-Floating-Gate Transistors for Artificial Intelligence Electronics</div><div>M. Soliman, C. Marchand, A. Mahmoudi, N. Kumar Rajak, T. Taniguchi, K. Watanabe, A. Gloppe, B. Doudin, D. Deleruyelle, <b>I. O’Connor</b>, A. Ouerghi, J.F. Dayen</div><div class="ve">ACS Nano, 19(19), 2025 · <a href="https://doi.org/10.1021/acsnano.5c03875">doi</a></div></li><li><div class="ti">3D Logic circuit design oriented electrothermal modeling of vertical junctionless nanowire FETs</div><div>S. Mannaa, A. Poittevin, C. Marchand, D. Deleruyelle, B. Deveautour, A. Bosio, <b>I. O’Connor</b>, et al.</div><div class="ve">IEEE J. Exploratory Solid-State Computational Devices and Circuits, vol. 9, no. 2, 2023 · <a href="https://doi.org/10.1109/JXCDC.2023.3309502">doi</a></div></li><li><div class="ti">A FeFET-based hybrid memory accessible by content and by address</div><div>C. Marchand, <b>I. O’Connor</b>, M. Cantan, S. Slesazeck, T. Mikolajick</div><div class="ve">IEEE J. Exploratory Solid-State Computational Devices and Circuits, vol. 8, no. 1, 2022 · <a href="https://doi.org/10.1109/JXCDC.2022.3168057">doi</a></div></li><li><div class="ti">CNTFET Modeling and Reconfigurable Logic Circuit Design</div><div><b>I. O’Connor</b>, J. Liu, F. Gaffiot, F. Prégaldiny, C. Lallement, C. Maneux, et al.</div><div class="ve">IEEE Trans. Circuits and Systems I, vol. 54, no. 11, 2007 · <a href="https://doi.org/10.1109/TCSI.2007.907835">doi</a></div></li></ul>
     <ul class="tags"><li>VNWFET</li><li>FeFET / FeMFET</li><li>RFET</li><li>Logic-in-memory</li><li>Edge AI</li></ul>
+    <details class="game" id="g4"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Play: Managed imperfection</b><span class="gm-sub">Keep a drifting analog in-memory crossbar accurate · about 2 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">An analog in-memory crossbar computes a neural-network layer. Its conductances drift over time and accuracy falls. Keep inference accuracy high for 40 time steps without running out of energy.</p>
+<div class="gm-grid">
+<div class="gm-card">
+<canvas id="g4c" width="560" height="380" aria-label="Crossbar array"></canvas>
+<canvas id="g4s" width="560" height="110" style="margin-top:.6rem" aria-label="Accuracy over time"></canvas>
+<div class="row" style="margin-top:.7rem"><button class="btn pri" id="g4start">Start</button><button class="btn" id="g4dc" aria-pressed="false">Digital correction: off</button><button class="btn" id="g4all">Refresh all (15)</button></div>
+</div>
+<div class="gm-card">
+<h4>Status</h4>
+<div class="big" id="g4acc">–</div>
+<div class="metric"><span>Time step</span><b id="g4t">0 / 40</b></div>
+<div class="metric"><span>Average accuracy</span><b id="g4avg">–</b></div>
+<div class="metric"><span>Lowest accuracy</span><b id="g4min">–</b></div>
+<div class="metric"><span>Energy left</span><b id="g4e">100</b></div>
+<ul class="how"><li>Click a row to recalibrate it (3 energy).</li><li>Digital correction halves the error but costs 0.4 energy per step.</li><li>Win: average ≥ 90%, never below 85%, energy left over.</li></ul>
+<p class="gm-res" id="g4res"></p>
+<div class="take" id="g4take"><strong>What this shows</strong>Analog in-memory computing is never perfect: conductances drift and rows age at different rates. Refreshing everything all the time is unaffordable. The winning strategy targets the worst rows and adds light digital correction, managing the imperfection instead of eliminating it.</div>
+</div></div>
+</div></details>
   </div>
 </article>
 
@@ -74,6 +95,25 @@
     <h3 class="sub">Selected publications</h3>
     <ul class="selpubs"><li><div class="ti">Reconfigurable Photonic GEMM Based on Phase-Change-Materials and Stochastic Computing</div><div>R. Cardoso, C. Zrounba, M. Abdalla, M. Gomes de Queiroz, P. Jimenez, <b>I. O’Connor</b>, S. Le Beux</div><div class="ve">IEEE/Optica J. Lightwave Technology, 2024 · <a href="https://doi.org/10.1109/JLT.2024.3421621">doi</a></div></li><li><div class="ti">Minimum complexity integrated photonic architecture for delay-based reservoir computing</div><div>M. Abdalla, C. Zrounba, R. Cardoso, P. Jimenez, G. Ren, A. Boes, A. Mitchell, A. Bosio, <b>I. O’Connor</b>, F. Pavanello</div><div class="ve">Optics Express, 31(7), 2023 · <a href="https://doi.org/10.1364/OE.484052">doi</a></div></li><li><div class="ti">Towards maximum energy efficiency in nanophotonic interconnects with thermal-aware on-chip laser tuning</div><div>H. Li, A. Fourmigue, S. Le Beux, <b>I. O’Connor</b>, G. Nicolescu</div><div class="ve">IEEE Trans. Emerging Topics in Computing, vol. 6, no. 3, 2018 · <a href="https://doi.org/10.1109/TETC.2016.2561623">doi</a></div></li><li><div class="ti">Systematic Simulation-Based Predictive Synthesis of Integrated Optical Interconnect</div><div><b>I. O’Connor</b>, F. Tissafi-Drissi, F. Gaffiot, J. Dambre, M. De Wilde, D. Stroobandt, J. Van Campenhout, D. Van Thourhout</div><div class="ve">IEEE Trans. VLSI Systems, vol. 15, no. 8, 2007</div></li></ul>
     <ul class="tags"><li>Optical NoC</li><li>PCM photonics</li><li>LNOI</li><li>Photonic neural networks</li></ul>
+    <details class="game" id="g2"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Play: Wavelength router</b><span class="gm-sub">Tune ring resonators to route four wavelengths · about 3 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">An optical bus carries four wavelengths. Each core has a ring resonator that drops one of them. Heat the rings to tune each one onto the color its core needs, but every heater also warms its neighbors.</p>
+<div class="gm-grid">
+<div class="gm-card">
+<canvas id="g2c" width="640" height="230" aria-label="Optical spectrum"></canvas>
+<div id="g2sl" style="margin-top:.6rem"></div>
+<div class="cores" id="g2cores"></div>
+<div class="row" style="margin-top:.8rem"><button class="btn" id="g2new">New chip</button><span class="gm-msg">Rings only shift to longer wavelengths when heated; the spectrum wraps around (free spectral range).</span></div>
+</div>
+<div class="gm-card">
+<h4>Score</h4>
+<div class="big" id="g2score">–</div>
+<div class="metric"><span>Clean deliveries</span><b id="g2clean">–</b></div>
+<div class="metric"><span>Heater power</span><b id="g2pow">–</b></div>
+<div class="metric"><span>Crosstalk</span><b id="g2xt">–</b></div>
+<ul class="how"><li>Clean delivery: more than 80% of the right color and less than 10% of the others.</li><li>Each heater adds 15% of its shift to the neighboring rings.</li><li>Score = 250 per clean core − 1.2 × power (mW) − 200 × crosstalk.</li></ul>
+<div class="take" id="g2take"><strong>What this shows</strong>Silicon photonic links route data by wavelength, but ring resonators are tiny thermometers: fabrication offsets and thermal coupling pull them off their channel. Much of a photonic link's energy can go into keeping rings locked, so tuning and control are as much a circuit and system problem as a device one.</div>
+</div></div>
+</div></details>
   </div>
 </article>
 
@@ -92,6 +132,47 @@
     <h3 class="sub">Selected publications</h3>
     <ul class="selpubs"><li><div class="ti">Frequency Design of Lossless Passive Electronic Filters: a state-space formulation of the direct synthesis approach</div><div>A. Perodou, A. Korniienko, G. Scorletti, M. Zarudniev, J.B. David, <b>I. O’Connor</b></div><div class="ve">IEEE Trans. Circuits and Systems I, vol. 68, no. 1, 2021 · <a href="https://doi.org/10.1109/TCSI.2020.3034300">doi</a></div></li><li><div class="ti">Analog IC variability bound estimation using the Cornish-Fisher expansion</div><div>H. Filiol, <b>I. O’Connor</b>, D. Morche</div><div class="ve">IEEE Trans. Computer-Aided Design of Integrated Circuits and Systems, vol. 31, no. 9, 2012</div></li><li><div class="ti">3D IC floorplanning: automating optimization settings and exploring new thermal-aware management techniques</div><div>F. Frantz, L. Labrak, <b>I. O’Connor</b></div><div class="ve">Microelectronics Journal, vol. 43, no. 6, 2012</div></li><li><div class="ti">Multi-physics Optimization Through Abstraction and Refinement</div><div>L. Labrak, <b>I. O’Connor</b></div><div class="ve">in Design Technology for Heterogeneous Embedded Systems, Springer, 2012</div></li></ul>
     <ul class="tags"><li>DTCO / STCO</li><li>3D integration</li><li>Chiplets</li><li>Multi-physics synthesis</li></ul>
+    <details class="game" id="g1"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Play: Chiplet floorplanner</b><span class="gm-sub">Trade wire length against hotspots on an interposer · about 3 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">Place six chiplets on the interposer. Short wires save energy and latency, but packing the hot dies together creates a hotspot. Find the balance.</p>
+<div class="gm-grid">
+<div class="gm-card">
+<div class="row" id="g1chips" style="margin-bottom:.7rem"></div>
+<canvas id="g1c" width="560" height="420" aria-label="Interposer grid"></canvas>
+<div class="row" style="margin-top:.7rem"><button class="btn" id="g1rot">Rotate (R)</button><button class="btn" id="g1reset">Clear board</button><span class="gm-msg" id="g1msg"></span></div>
+</div>
+<div class="gm-card">
+<h4>Score</h4>
+<div class="big" id="g1score">–</div>
+<div class="metric"><span>Weighted wire length</span><b id="g1wire">–</b></div>
+<div class="metric"><span>Hotspot temperature</span><b id="g1temp">–</b></div>
+<div class="metric"><span>Thermal limit</span><b>88 °C</b></div>
+<div class="metric"><span>Target score</span><b>650</b></div>
+<ul class="how"><li>Pick a chiplet, then click a cell to place it.</li><li>Click a placed chiplet to pick it up again.</li><li>Thicker lines carry more traffic.</li><li>Score = 1000 − 8 × wire − 25 per °C above the limit.</li></ul>
+<div class="take" id="g1take"><strong>What this shows</strong>The shortest wiring puts the CPU, accelerator and memory side by side, and that is exactly where the heat concentrates. In 2.5D and 3D integration, floorplans give up a little wire length to buy thermal headroom, which is why chiplet design now co-optimizes power, performance and area together with heat and packaging.</div>
+</div></div>
+</div></details>
+  </div>
+</article>
+
+
+<article class="theme" id="across"><div>
+    <div class="theme-band"><svg class="band-art" viewBox="0 0 1600 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(1200,22)"><rect class="lay" x="0" y="0" width="350" height="28" rx="4"/><text class="lbl" x="14" y="18">SYSTEM</text><rect class="lay" x="0" y="40" width="350" height="28" rx="4"/><text class="lbl" x="14" y="58">ARCHITECTURE</text><rect class="lay" x="0" y="80" width="350" height="28" rx="4"/><text class="lbl" x="14" y="98">CIRCUIT</text><rect class="lay" x="0" y="120" width="350" height="28" rx="4"/><text class="lbl" x="14" y="138">DEVICE</text><g class="ln thin"><path d="M175 162V-14"/><path d="M238 162V-14"/><path d="M294 162V-14"/><path d="M332 162V-14"/></g><path class="via d0" d="M175 162V-14"/><path class="via d1 down" d="M238 162V-14"/><path class="via d2" d="M294 162V-14"/><path class="via d3 down" d="M332 162V-14"/></g></svg><h2>Across the themes: co-optimizing the stack</h2></div>
+    <p>The three themes meet in one question: which combination of device, circuit, architecture and package best serves a given workload? Choices at one layer change what pays off at the others, which is why my work, and my LinkedIn series <a href="writing.html">The Co-Optimized Silicon Stack</a>, treats the stack as a whole.</p>
+    <details class="game" id="g3"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Play: Co-optimize the stack</b><span class="gm-sub">Pick a device, circuit, architecture and package for three workloads · about 3 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">Choose one option at each layer, from device to package, to meet the energy, latency and cost targets of a workload. Choices interact across layers.</p>
+<div class="gm-grid">
+<div class="gm-card">
+<div class="opts"><div class="gm-lbl">Workload</div><div class="row" id="g3scn"></div></div>
+<div id="g3layers"></div>
+</div>
+<div class="gm-card">
+<h4>Against targets</h4>
+<div id="g3bars"></div>
+<ul class="notes" id="g3notes"></ul>
+<p class="solved" id="g3solved"></p>
+<div class="take" id="g3take"><strong>What this shows</strong>No single layer wins. The device that suits a camera is wrong for a datacenter, and an analog circuit only pays off with an in-memory architecture. Meeting the targets means choosing across the stack together, which is the case for cross-layer co-optimization.</div>
+</div></div>
+</div></details>
   </div>
 </article>
 
@@ -106,6 +187,7 @@
   </div>
 </footer>
 <script src="assets/site.js?v=202612011900"></script>
+<script src="assets/games.js?v=202612021200" defer></script>
 
 </body>
 </html>
