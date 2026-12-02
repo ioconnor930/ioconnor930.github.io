@@ -53,3 +53,15 @@
 .game .gm-res{font-weight:600;margin:.6rem 0 0}
 @media (prefers-reduced-motion:reduce){.game *{transition:none!important}}
 .games-note{margin-top:1.2rem}
+/* arcade alternatives */
+.game + .game{margin-top:.7rem}
+.game.arcade{border-left-color:var(--light)}
+.game.arcade > summary .gm-play{background:var(--light)}
+.game .arc-stage canvas{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:8px;background:#0b1d33;touch-action:none;outline:none}
+.game .arc-stage canvas:focus-visible{box-shadow:0 0 0 3px var(--light)}
+.game .arc-keys{text-align:center;font-size:.84rem;color:var(--muted);margin:.6rem auto 0;max-width:none}
+.game kbd{font:600 .76rem var(--sans);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 .35rem;background:var(--paper);color:var(--ink)}
+.game .arc-pad{display:none;justify-content:center;gap:.45rem;margin-top:.7rem;user-select:none;-webkit-user-select:none}
+.game .arc-pad button{width:3.4rem;height:3.1rem;border-radius:10px;border:1px solid var(--rule);background:var(--paper);font:600 1.05rem var(--sans);color:var(--ink);touch-action:none}
+.game .arc-pad button.fire{width:4.6rem;background:var(--core);color:var(--paper);border-color:var(--core)}
+@media (pointer:coarse){.game .arc-pad{display:flex}.game .arc-keys{display:none}}

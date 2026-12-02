@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=202612011900">
-<link rel="stylesheet" href="assets/games.css?v=202612021200">
+<link rel="stylesheet" href="assets/games.css?v=202612021300">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
 
 <header class="hero-band pagehead-band"><svg class="hero-guide g-stack" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(1200,58)"><rect class="lay" x="0" y="0" width="350" height="28" rx="4"/><text class="lbl" x="14" y="18">SYSTEM</text><rect class="lay" x="0" y="40" width="350" height="28" rx="4"/><text class="lbl" x="14" y="58">ARCHITECTURE</text><rect class="lay" x="0" y="80" width="350" height="28" rx="4"/><text class="lbl" x="14" y="98">CIRCUIT</text><rect class="lay" x="0" y="120" width="350" height="28" rx="4"/><text class="lbl" x="14" y="138">DEVICE</text><g class="ln thin"><path d="M175 162V-14"/><path d="M238 162V-14"/><path d="M294 162V-14"/><path d="M332 162V-14"/></g><path class="via d0" d="M175 162V-14"/><path class="via d1 down" d="M238 162V-14"/><path class="via d2" d="M294 162V-14"/><path class="via d3 down" d="M332 162V-14"/></g></svg><div class="pagehead">
   <h1>Research</h1>
-  <p>Moore’s law is slowing, and the search is on for devices and architectures that can replace or complement the CMOS transistor at the heart of data processing. My work, as joint head of the Electronics group at INL, explores what advanced, emerging and alternative devices can contribute, and develops the design methods needed to evaluate them at system level. Each theme below ends with a small game that lets you try one of its trade-offs.</p>
+  <p>Moore’s law is slowing, and the search is on for devices and architectures that can replace or complement the CMOS transistor at the heart of data processing. My work, as joint head of the Electronics group at INL, explores what advanced, emerging and alternative devices can contribute, and develops the design methods needed to evaluate them at system level. Each theme below ends with two small games that let you try one of its trade-offs: a puzzle, and an arcade version for a quicker challenge.</p>
 </div></header>
 
 <article class="theme" id="edge"><div>
@@ -76,6 +76,10 @@
 <p class="gm-res" id="g4res"></p>
 <div class="take" id="g4take"><strong>What this shows</strong>Analog in-memory computing is never perfect: conductances drift and rows age at different rates. Refreshing everything all the time is unaffordable. The winning strategy targets the worst rows and adds light digital correction, managing the imperfection instead of eliminating it.</div>
 </div></div>
+</div></details>
+    <details class="game arcade" id="arcade-1" data-arcade="0"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Arcade: Drift Invaders</b><span class="gm-sub">The same trade-off at arcade speed, inspired by Space Invaders · 1 minute</span></span></summary><div class="gm-body">
+<p class="gm-intro">An analog in-memory array is marching down the screen: as its cells drift, the whole array sinks toward the 85% accuracy line. Fire recalibration pulses at the drifting (orange) cells; pulses pass through healthy cells. Each shot costs energy, and a pulse that hits nothing is wasted.</p>
+<div class="arc-slot"></div>
 </div></details>
   </div>
 </article>
@@ -114,6 +118,10 @@
 <div class="take" id="g2take"><strong>What this shows</strong>Silicon photonic links route data by wavelength, but ring resonators are tiny thermometers: fabrication offsets and thermal coupling pull them off their channel. Much of a photonic link's energy can go into keeping rings locked, so tuning and control are as much a circuit and system problem as a device one.</div>
 </div></div>
 </div></details>
+    <details class="game arcade" id="arcade-3" data-arcade="2"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Arcade: Packet Defender</b><span class="gm-sub">The same trade-off at arcade speed, inspired by Defender · 75 seconds</span></span></summary><div class="gm-body">
+<p class="gm-intro">Data packets travel along four wavelength lanes toward the receiver. Crosstalk gremlins swoop in and drag packets off their lane. Hop between lanes and fire along your lane to free them. Deliver at least 85% of the packets in 75 seconds.</p>
+<div class="arc-slot"></div>
+</div></details>
   </div>
 </article>
 
@@ -151,6 +159,10 @@
 <div class="take" id="g1take"><strong>What this shows</strong>The shortest wiring puts the CPU, accelerator and memory side by side, and that is exactly where the heat concentrates. In 2.5D and 3D integration, floorplans give up a little wire length to buy thermal headroom, which is why chiplet design now co-optimizes power, performance and area together with heat and packaging.</div>
 </div></div>
 </div></details>
+    <details class="game arcade" id="arcade-2" data-arcade="1"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Arcade: Hotspot</b><span class="gm-sub">The same trade-off at arcade speed, inspired by Asteroids · 2–3 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">Fly a heat-spreader over a chip die. Hotspots keep growing; break them up before the die passes 95 °C. Big hotspots split into smaller ones. Clear three stacked layers: each layer up the 3D stack heats faster.</p>
+<div class="arc-slot"></div>
+</div></details>
   </div>
 </article>
 
@@ -173,6 +185,10 @@
 <div class="take" id="g3take"><strong>What this shows</strong>No single layer wins. The device that suits a camera is wrong for a datacenter, and an analog circuit only pays off with an in-memory architecture. Meeting the targets means choosing across the stack together, which is the case for cross-layer co-optimization.</div>
 </div></div>
 </div></details>
+    <details class="game arcade" id="arcade-4" data-arcade="3"><summary><span class="gm-play" aria-hidden="true">▶</span><span><b>Arcade: Memory Wall</b><span class="gm-sub">The same trade-off at arcade speed, inspired by Breakout · 2 minutes</span></span></summary><div class="gm-body">
+<p class="gm-intro">Each ball is a data request; the wall is the memory hierarchy, with stubborn DRAM at the top. Catch the falling capsules: near-memory, in-memory and 3D stacking all bring compute closer to data. Clear the wall as fast as you can.</p>
+<div class="arc-slot"></div>
+</div></details>
   </div>
 </article>
 
@@ -187,7 +203,8 @@
   </div>
 </footer>
 <script src="assets/site.js?v=202612011900"></script>
-<script src="assets/games.js?v=202612021200" defer></script>
+<script src="assets/games.js?v=202612021300" defer></script>
+<script src="assets/arcade.js?v=202612021300" defer></script>
 
 </body>
 </html>
