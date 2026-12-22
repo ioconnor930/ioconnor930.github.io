@@ -3,16 +3,16 @@
    byYear: citations per year, from the bar chart on Scholar (hover each bar).
    The chart appears automatically once byYear has values. */
 window.SCHOLAR = {
-  updated: "10 December 2026",
+  updated: "22 December 2026",
   profile: "https://scholar.google.fr/citations?user=SDTr6iEAAAAJ&hl=en",
   since: 2021,
-  all:   {citations: 4357, h: 31, i10: 105},
-  recent:{citations: 1675, h: 20, i10: 39},
+  all:   {citations: 4362, h: 31, i10: 105},
+  recent:{citations: 1680, h: 20, i10: 39},
   partialYear: 2026,   /* current year, drawn lighter because it is not complete */
   byYear: [
     [2003,18],[2004,30],[2005,28],[2006,47],[2007,52],[2008,91],[2009,109],[2010,104],
     [2011,153],[2012,228],[2013,220],[2014,252],[2015,217],[2016,233],[2017,242],[2018,217],
-    [2019,203],[2020,176],[2021,212],[2022,261],[2023,259],[2024,338],[2025,317],[2026,284]
+    [2019,203],[2020,176],[2021,212],[2022,261],[2023,259],[2024,338],[2025,312],[2026,293]
   ]
 };
 /* ======== no need to edit below ======== */
